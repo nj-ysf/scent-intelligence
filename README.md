@@ -15,35 +15,35 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-[Overview](#-overview) ·
-[Screenshots](#-screenshots) ·
-[How it works](#-how-it-works) ·
-[Quick start](#-quick-start) ·
-[Coupon offers](#-coupon-offers) ·
-[The model](#-the-model) ·
-[API](#-api-reference) ·
-[Roadmap](#-roadmap)
+[Overview](#overview) ·
+[Screenshots](#screenshots) ·
+[How it works](#how-it-works) ·
+[Quick start](#quick-start) ·
+[Coupon offers](#coupon-offers) ·
+[The model](#the-model) ·
+[API](#api-reference) ·
+[Roadmap](#roadmap)
 
 </div>
 
 ---
 
-## ✨ Overview
+## Overview
 
 **Scent Intelligence** is the e-commerce site of **ABIR**, a fictional haute-parfumerie house. Behind the storefront, every consented visit is tracked page by page, turned into the same features as the [UCI *Online Shoppers Purchasing Intention*](https://archive.ics.uci.edu/dataset/468/online) dataset, and scored by a decision tree written from scratch. When the system decides a shopper is hesitating, it opens a **gift window with a real, single-use coupon code** that is applied at checkout.
 
-| | Feature | What it does |
-| :-: | --- | --- |
-| 🛍️ | **Luxury storefront** | Catalog, search, gift finder, product pages with engraving and gift notes, bag and idempotent checkout. |
-| 📈 | **Consent-first tracking** | Opt-in sessions record page views, time on page, and interactions; nothing is collected before consent. |
-| 🌳 | **In-house ML model** | CART decision tree (entropy, depth 8) implemented from scratch, served by Django from a versioned artifact. |
-| 🎁 | **Model-driven coupons** | Hesitant shoppers get a single-use `ABIR-XXXXXX` code, with a randomized control group to measure real uplift. |
-| 🧭 | **Admin ML dashboard** | Training vs. live metrics, confusion matrices, calibration, session readiness, and the coupon A/B results. |
-| 🎬 | **Explainer animations** | [Manim](Manim/) videos of the decision-tree and logistic-regression formulas. |
+| Feature | What it does |
+| --- | --- |
+| **Luxury storefront** | Catalog, search, gift finder, product pages with engraving and gift notes, bag and idempotent checkout. |
+| **Consent-first tracking** | Opt-in sessions record page views, time on page, and interactions; nothing is collected before consent. |
+| **In-house ML model** | CART decision tree (entropy, depth 8) implemented from scratch, served by Django from a versioned artifact. |
+| **Model-driven coupons** | Hesitant shoppers get a single-use `ABIR-XXXXXX` code, with a randomized control group to measure real uplift. |
+| **Admin ML dashboard** | Training vs. live metrics, confusion matrices, calibration, session readiness, and the coupon A/B results. |
+| **Explainer animations** | [Manim](Manim/) videos of the decision-tree and logistic-regression formulas. |
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 <table>
   <tr>
@@ -72,24 +72,24 @@
   </tr>
 </table>
 
-> 🎥 **Full walkthrough:** [`test/coupon-demo-signin-recording.mp4`](test/coupon-demo-signin-recording.mp4) shows a shopper signing in, browsing three products, receiving the coupon, and reaching checkout ($375.00 → **$150.00**).
+> **Full walkthrough:** [`test/coupon-demo-signin-recording.mp4`](test/coupon-demo-signin-recording.mp4) shows a shopper signing in, browsing three products, receiving the coupon, and reaching checkout ($375.00 → **$150.00**).
 
 ---
 
-## 🧠 How it works
+## How it works
 
 ```mermaid
 flowchart LR
-    A[👤 Shopper browses<br/>Next.js storefront] -->|opt-in events| B[(Tracking<br/>sessions & events)]
+    A[Shopper browses<br/>Next.js storefront] -->|opt-in events| B[(Tracking<br/>sessions & events)]
     B --> C[Feature builder<br/>store-session-v2]
-    C --> D{🌳 CART<br/>decision tree}
+    C --> D{CART<br/>decision tree}
     D -->|likely buyer| E[No coupon]
     D -->|hesitant| F{Random split}
-    F -->|80%| G[🎁 Coupon window<br/>ABIR-XXXXXX]
+    F -->|80%| G[Coupon window<br/>ABIR-XXXXXX]
     F -->|20%| H[Control group]
     G --> I[Checkout<br/>discount applied]
     E & H & I --> J[(Observed outcome)]
-    J --> K[📊 Admin dashboard<br/>live metrics & uplift]
+    J --> K[Admin dashboard<br/>live metrics & uplift]
 ```
 
 1. **Track:** after opt-in, the storefront sends page views, durations and interactions to Django.
@@ -122,7 +122,7 @@ The Next.js API routes proxy browser requests to Django. Django owns authenticat
 
 ---
 
-## 🚀 Quick start
+## Quick start
 
 **Prerequisites:** Docker with Docker Compose.
 
@@ -141,17 +141,17 @@ On startup, Compose seeds the 16 bundled demo products and their categories if t
 
 | Service | Address |
 | --- | --- |
-| 🛍️ Storefront | <http://localhost:3000> |
-| 📊 Admin dashboard | <http://localhost:3000/admin/> |
-| 🔌 API | <http://localhost:8000/api/> |
-| 📖 API documentation (OpenAPI) | <http://localhost:8000/api/docs/> |
-| 🛠️ Django admin | <http://localhost:8000/> (redirects to `/admin/`) |
-| 🐘 PostgreSQL | `localhost:5432` |
+| Storefront | <http://localhost:3000> |
+| Admin dashboard | <http://localhost:3000/admin/> |
+| API | <http://localhost:8000/api/> |
+| API documentation (OpenAPI) | <http://localhost:8000/api/docs/> |
+| Django admin | <http://localhost:8000/> (redirects to `/admin/`) |
+| PostgreSQL | `localhost:5432` |
 
 Stop with `docker compose down`. Data persists in the `postgres_data` volume; `docker compose down -v` deletes it.
 
 <details>
-<summary><b>☁️ Deploying on a cloud VM</b></summary>
+<summary><b>Deploying on a cloud VM</b></summary>
 
 <br/>
 
@@ -163,7 +163,7 @@ The storefront calls same-origin Next.js API routes, which proxy to Django over 
 
 ---
 
-## 🎁 Coupon offers
+## Coupon offers
 
 `backend/apps/offers` turns the model's classification into one customer-facing action: a coupon window.
 
@@ -184,13 +184,13 @@ The **Coupon experiment** panel on the Django admin home compares purchase rates
 | `OFFER_VALID_HOURS` | `24` | Lifetime of a coupon code. |
 | `OFFER_DEMO_MODE` | `False` | Every visitor who reaches `OFFER_MIN_PRODUCT_VIEWS` gets a coupon, whatever the model predicts. The model still scores the visit when it can; these offers are tagged `+demo` and excluded from the experiment results. |
 
-> 💡 **Live demo preset:** `OFFER_DEMO_MODE=True`, `OFFER_PERCENT_OFF=60`, `OFFER_MIN_PRODUCT_VIEWS=3`. The gift window then opens on the third product page, as in the recording above.
+> **Live demo preset:** `OFFER_DEMO_MODE=True`, `OFFER_PERCENT_OFF=60`, `OFFER_MIN_PRODUCT_VIEWS=3`. The gift window then opens on the third product page, as in the recording above.
 
-> ⚠️ The in-session decision applies a completed-session model to a partial visit. The shopper simulation in `test/` shows that early in a visit the model gives almost everyone a low purchase probability, so most eligible visitors enter the coupon/control split. The comparison stays valid, but targeting is weak until the model is retrained on store outcomes.
+> **Note:** The in-session decision applies a completed-session model to a partial visit. The shopper simulation in `test/` shows that early in a visit the model gives almost everyone a low purchase probability, so most eligible visitors enter the coupon/control split. The comparison stays valid, but targeting is weak until the model is retrained on store outcomes.
 
 ---
 
-## 🌳 The model
+## The model
 
 ### Active artifact
 
@@ -227,10 +227,10 @@ Their values depend on how many pages a visit contains. The UCI site averages ab
 
 Trained on the balanced training file, evaluated on an untouched, naturally imbalanced holdout of **2,466 sessions**:
 
-| Metric | Result | | Confusion matrix | Predicted ✗ | Predicted ✓ |
+| Metric | Result | | Confusion matrix | Predicted no | Predicted yes |
 | --- | ---: | --- | --- | ---: | ---: |
-| Accuracy | **69.5%** | | **Actual ✗** | 1,508 | 576 |
-| Precision | 26.4% | | **Actual ✓** | 175 | 207 |
+| Accuracy | **69.5%** | | **Actual no** | 1,508 | 576 |
+| Precision | 26.4% | | **Actual yes** | 175 | 207 |
 | Recall | **54.2%** | | | | |
 | F1 | 35.5% | | | | |
 | Specificity | 72.4% | | | | |
@@ -238,7 +238,7 @@ Trained on the balanced training file, evaluated on an untouched, naturally imba
 
 The previous 11-input v1 tree scored 65.3% accuracy, 25.9% precision, 66.8% recall and 37.4% F1 on the same holdout. Logistic regression, KNN and SVC comparison notebooks live in `model/`.
 
-> ⚠️ This is a general online-shopping benchmark, not ABIR production performance. The admin dashboard keeps saved training metrics and live store metrics separate. Recheck test metrics and the decision threshold before deploying a replacement artifact.
+> **Note:** This is a general online-shopping benchmark, not ABIR production performance. The admin dashboard keeps saved training metrics and live store metrics separate. Recheck test metrics and the decision threshold before deploying a replacement artifact.
 
 ### Prediction readiness
 
@@ -267,7 +267,7 @@ A consented session can be scored while active once its page-view and duration t
 
 ---
 
-## 📊 Admin dashboard
+## Admin dashboard
 
 The admin ML tab at `/admin/` shows:
 
@@ -285,7 +285,7 @@ Predictions are estimates, not facts about a customer. They are never used to hi
 
 ---
 
-## 🔌 API reference
+## API reference
 
 Protected requests use `Authorization: Bearer <access-token>`. Interactive documentation is served at `/api/docs/`.
 
@@ -308,7 +308,7 @@ Checkout sends an `Idempotency-Key`, so retries can never create duplicate order
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```sh
 # Backend unit tests (offers, checkout, coupons, tracking)
@@ -323,7 +323,7 @@ The simulation fills the admin dashboard (accuracy donut, coupon experiment, vis
 
 ---
 
-## 🛣️ Roadmap
+## Roadmap
 
 The full plan and acceptance criteria are in [docs/roadmap-plan.md](docs/roadmap-plan.md).
 
@@ -344,13 +344,34 @@ The full plan and acceptance criteria are in [docs/roadmap-plan.md](docs/roadmap
 
 ---
 
-## 🔒 Privacy and operations
+## Privacy and operations
 
 - Secrets live in `.env`. Never commit `.env`, passwords, JWTs or session tokens.
 - Analytics starts only after explicit opt-in. Visitor UUIDs are HMAC'd server-side and events are accepted only for sessions with active consent. Withdrawal stops new collection.
 - Event paths and metadata carry no names, emails, raw search text or other unnecessary personal data. Region is not sent; timezone is disclosed in the consent prompt.
 - The model artifact and its feature contract are versioned together. Deploy only an artifact whose contract matches backend inference.
 - A periodic cleanup worker closes inactive sessions and finalizes non-purchase outcomes.
+
+---
+
+## Owners
+
+<table>
+  <tr>
+    <td align="center" width="200">
+      <a href="https://github.com/nj-ysf">
+        <img src="https://github.com/nj-ysf.png" width="100" alt="nj-ysf" /><br/>
+        <b>nj-ysf</b>
+      </a>
+    </td>
+    <td align="center" width="200">
+      <a href="https://github.com/abdelhadielmoujibi">
+        <img src="https://github.com/abdelhadielmoujibi.png" width="100" alt="abdelhadielmoujibi" /><br/>
+        <b>abdelhadielmoujibi</b>
+      </a>
+    </td>
+  </tr>
+</table>
 
 ---
 
